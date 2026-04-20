@@ -1,24 +1,19 @@
 """
-Unit tests for eigenstate_calculator.py, coordinate_validator.py, and anti_bias_protocol.py
+Unit tests for the eigenstate_dictionary SDK package.
 """
 
-import sys
-import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
 import math
+import os
 import pytest
 
-from eigenstate_calculator import (
+from eigenstate_dictionary import (
     map_word, map_batch, combine_words, disambiguate, semantic_distance,
     calculate_eigenenergy, circular_mean, angular_distance,
     DOMAINS, SUBCATEGORIES,
-)
-from coordinate_validator import (
     validate_coordinate, validate_batch, audit_coverage,
     DOMAIN_RANGES, SUBCATEGORY_RANGES, ALL_SUBCATEGORIES,
+    check_entry, audit_dataset,
 )
-from anti_bias_protocol import check_entry, audit_dataset
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eigenstate-dictionary"
+version = "1.0.0"
+description = "Prismatic semantic coordinate SDK — maps 170k+ English words to eigenstate coordinates E(w) = (theta, r, eta)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+
+keywords = [
+    "nlp",
+    "semantics",
+    "eigenstate",
+    "coordinate",
+    "mathematics",
+    "language",
+    "dictionary",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/eigenstate-dict/eigenstate-dictionary"
+Documentation = "https://github.com/eigenstate-dict/eigenstate-dictionary#readme"
+Issues = "https://github.com/eigenstate-dict/eigenstate-dictionary/issues"
+
+[project.scripts]
+eigenstate-dict = "eigenstate_dictionary.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["eigenstate_dictionary"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "eigenstate_dictionary/",
+    "tests/",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
