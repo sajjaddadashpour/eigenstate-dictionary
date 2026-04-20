@@ -47,6 +47,11 @@ from eigenstate_dictionary._bias import (
     BiasCheckResult,
     DatasetBiasReport,
 )
+from eigenstate_dictionary.client import (
+    EigenstateDictionaryClient,
+    EigenstateDictionaryError,
+    DEFAULT_API_URL,
+)
 
 __version__ = "1.0.0"
 
@@ -80,4 +85,8 @@ __all__ = [
     "audit_dataset",
     "BiasCheckResult",
     "DatasetBiasReport",
+    # Tier 2 client
+    "EigenstateDictionaryClient",
+    "EigenstateDictionaryError",
+    "DEFAULT_API_URL",
 ]
