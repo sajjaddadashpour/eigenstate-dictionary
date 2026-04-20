@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
+
+      - name: Verify examples run
+        run: |
+          python examples/basic_lookup.py
+          python examples/word_combination.py
+          python examples/context_disambiguation.py
+
+  dataset-validation:
+    name: Validate Pilot Dataset
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate dataset QA
+        run: |
+          python - <<'EOF'
+          import csv, sys
+          sys.path.insert(0, '.')
+          from coordinate_validator import validate_batch, audit_coverage
+          from eigenstate_calculator import map_word
+
+          with open('pilot_dataset/coordinates_25k.csv') as f:
+              rows = list(csv.DictReader(f))
+
+          entries = []
+          for row in rows:
+              coord = {
+                  'theta': float(row['theta']),
+                  'r': float(row['r']),
+                  'eta': float(row['eta']),
+                  'domain': row['domain'],
+                  'subcategory': row['subcategory'],
+                  'eigenenergy': map_word(row['lemma'])['eigenenergy'],
+                  'stacking_depth': map_word(row['lemma'])['stacking_depth'],
+                  'algorithm_version': '1.0.0',
+              }
+              entries.append((row['lemma'], coord))
+
+          report = validate_batch(entries)
+          print(f"Validated {report['total']} entries")
+          print(f"Pass rate: {report['pass_rate']:.2%}")
+          if report['pass_rate'] < 0.95:
+              print(f"FAIL: pass rate {report['pass_rate']:.2%} below 95%", file=sys.stderr)
+              sys.exit(1)
+
+          coverage = audit_coverage(entries)
+          print(f"Subcategory coverage: {coverage['coverage_percent']}% ({coverage['covered_subcategories']}/25)")
+          if not coverage['fully_covered']:
+              print(f"WARNING: missing subcategories: {coverage['missing_subcategories']}")
+
+          print("Dataset validation passed.")
+          EOF
+
+      - name: Anti-bias audit
+        run: |
+          python - <<'EOF'
+          import csv, sys
+          sys.path.insert(0, '.')
+          from anti_bias_protocol import audit_dataset
+          from eigenstate_calculator import map_word
+
+          with open('pilot_dataset/coordinates_25k.csv') as f:
+              rows = list(csv.DictReader(f))[:5000]  # audit first 5k entries
+
+          entries = [(row['lemma'], map_word(row['lemma'])) for row in rows]
+          report = audit_dataset(entries)
+          result = report.to_dict()
+
+          print(f"Anti-bias audit: passed={result['passed']}")
+          print(f"  Entries passed: {result['passed_entries']}/{result['total_entries']}")
+          print(f"  Warnings: {result['warnings_total']}")
+          print(f"  Domain distribution: {result['domain_distribution']}")
+          print(f"  Valence skew: {result['valence_skew_ratio']}")
+          print(f"  r-spread: {result['r_spread_std']}")
+
+          if result['failed_entries'] > 50:
+              print(f"FAIL: {result['failed_entries']} bias failures exceed threshold of 50", file=sys.stderr)
+              sys.exit(1)
+
+          print("Anti-bias audit passed.")
+          EOF
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linters
+        run: pip install ruff
+
+      - name: Run ruff
+        run: ruff check eigenstate_calculator.py anti_bias_protocol.py coordinate_validator.py
