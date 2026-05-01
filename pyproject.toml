@@ -54,3 +54,7 @@ include = [
     "LICENSE",
     "pyproject.toml",
 ]
+
+[tool.coverage.run]
+source = ["eigenstate_dictionary"]
+omit = ["*/cli.py"]

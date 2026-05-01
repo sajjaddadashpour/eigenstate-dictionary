@@ -387,11 +387,11 @@
     },
     {
       "lemma": "lagoon",
-      "theta": 231.2,
+      "theta": 60.5,
       "r": 0.6513,
       "eta": 0.0,
-      "domain": "GEOLOGIC",
-      "subcategory": "D2"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "strait",
@@ -2011,19 +2011,19 @@
     },
     {
       "lemma": "marsh",
-      "theta": 32.3,
+      "theta": 65.5,
       "r": 0.7561,
       "eta": 270.0,
       "domain": "AQUATIC",
-      "subcategory": "A3"
+      "subcategory": "A5"
     },
     {
       "lemma": "wetland",
-      "theta": 11.3,
+      "theta": 64.0,
       "r": 0.6515,
       "eta": 90.0,
       "domain": "AQUATIC",
-      "subcategory": "A1"
+      "subcategory": "A5"
     },
     {
       "lemma": "swamp",
@@ -2035,19 +2035,19 @@
     },
     {
       "lemma": "bog",
-      "theta": 282.4,
+      "theta": 70.0,
       "r": 0.99,
       "eta": 180.0,
-      "domain": "GEOLOGIC",
-      "subcategory": "D5"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "fen",
-      "theta": 108.1,
+      "theta": 66.5,
       "r": 0.99,
       "eta": 270.0,
-      "domain": "BIOTIC",
-      "subcategory": "B3"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "moor",
@@ -2059,43 +2059,59 @@
     },
     {
       "lemma": "peatland",
-      "theta": 211.5,
+      "theta": 71.0,
       "r": 0.6708,
       "eta": 270.0,
-      "domain": "COGNITIVE",
-      "subcategory": "C5"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "mangrove",
-      "theta": 37.7,
+      "theta": 61.5,
       "r": 0.6524,
       "eta": 90.0,
       "domain": "AQUATIC",
-      "subcategory": "A3"
+      "subcategory": "A5"
     },
     {
       "lemma": "tidal flat",
-      "theta": 182.7,
+      "theta": 58.7,
       "r": 0.5141,
       "eta": 270.0,
-      "domain": "COGNITIVE",
-      "subcategory": "C3"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "mudflat",
-      "theta": 324.0,
+      "theta": 59.4,
       "r": 0.6439,
       "eta": 90.0,
-      "domain": "ABSTRACT",
-      "subcategory": "E3"
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "salt marsh",
-      "theta": 6.0,
+      "theta": 58.0,
       "r": 0.5429,
       "eta": 90.0,
       "domain": "AQUATIC",
-      "subcategory": "A1"
+      "subcategory": "A5"
+    },
+    {
+      "lemma": "reed bed",
+      "theta": 71.5,
+      "r": 0.6557,
+      "eta": 270.0,
+      "domain": "AQUATIC",
+      "subcategory": "A5"
+    },
+    {
+      "lemma": "vernal pool",
+      "theta": 59.5,
+      "r": 0.5409,
+      "eta": 180.0,
+      "domain": "AQUATIC",
+      "subcategory": "A5"
     },
     {
       "lemma": "transition",
@@ -199970,5 +199986,5 @@
       "subcategory": "C2"
     }
   ],
-  "count": 24996
+  "count": 24998
 }
